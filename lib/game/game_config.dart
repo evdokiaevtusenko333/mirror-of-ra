@@ -1,4 +1,4 @@
-/// All tunable constants for MirrorOfRa live here (no magic numbers in widgets).
+/// All tunable constants for Bоок оf Rа live here (no magic numbers in widgets).
 class GameConfig {
   // Splash duration. 8000 is the rule #13 floor, but on a loaded emulator the
   // Loader can still auto-transition to Menu before test-ui's first capture
@@ -17,4 +17,8 @@ class GameConfig {
   static const double boardBorder = 2;
   static const double boardFrame = boardPad + boardBorder; // 8
   static const double boardMaxCap = 380;
+
+  /// Remote responses belong to the business flow. The local game intentionally
+  /// keeps its authored balance and does not consume arbitrary web payloads.
+  static void applyRemote(Map<String, dynamic> _) {}
 }

@@ -15,6 +15,11 @@ build/
 .pnpm-debug.log
 *.jsbundle
 
+# ----- Flutter / Dart generated state -----
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
 # ----- Android build outputs -----
 android/.gradle/
 android/build/

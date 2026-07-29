@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {"name":"icon_1024","type":"icon","prompt":"App icon, glossy 3D golden sun disk of Ra with short radiant rays, centered single object, dark stone radial gradient background lighter gold glow in center, crisp, no text"},
+    {"name":"icon_sun","type":"sprite","prompt":"One single glossy golden sun disk of Ra with short rays, centered icon, glossy 3D render, isolated on plain white, no other objects, no text"},
+    {"name":"bg_loader","type":"bg","prompt":"Vertical 9:16 mobile game loader background, dark ancient Egyptian temple interior at night, dim torchlight, deep stone shadows, cinematic, no text, no UI elements"},
+    {"name":"bg_menu","type":"bg","prompt":"Vertical 9:16 mobile game menu background, warm ancient Egyptian temple hall, golden light beams, hieroglyph stone columns, vibrant 3D render, no text, no UI elements"},
+    {"name":"bg_game","type":"bg","prompt":"Vertical 9:16 mobile game background, soft blurred dark sandstone temple wall, low contrast for UI overlay, warm shadow, no text, no UI elements"},
+    {"name":"sprite_mirror","type":"sprite","prompt":"One single glossy bronze rotating mirror tile with diagonal reflective surface, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_scarab","type":"sprite","prompt":"One single golden scarab beetle relic amulet, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_obelisk","type":"sprite","prompt":"One single golden Egyptian obelisk with hieroglyphs, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_crystal","type":"sprite","prompt":"One single glowing turquoise gem crystal, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_gate","type":"sprite","prompt":"One single closed ancient Egyptian stone gate doorway with gold trim, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_cursed","type":"sprite","prompt":"One single dark cracked cursed stone slab with glowing red runes, centered icon, glossy 3D render, isolated on plain white, no other objects"},
+    {"name":"sprite_sun_source","type":"sprite","prompt":"One single glowing golden sun emitter orb radiating light, centered icon, glossy 3D render, isolated on plain white, no other objects"}
+  ]
+}

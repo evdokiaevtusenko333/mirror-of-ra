@@ -1,0 +1,10 @@
+{
+  "cause": "Claude returned an unparseable response.",
+  "evidence": "see .diagnosis.claude-raw.log",
+  "fix_type": "unknown",
+  "resume_from": "none",
+  "suggestion": "Re-trigger /api/rediagnose; if it keeps failing, check claude-cli quota.",
+  "claude_can_fix": false,
+  "diagnose_failed": true,
+  "diagnosed_at_epoch": 1785323986
+}

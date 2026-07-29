@@ -1,0 +1,36 @@
+# cm-build-flutter.yaml (Flutter) — canonical Codemagic workflow for API-driven builds.
+# cm-prepare.sh copies this into a Flutter project's pushed repo as codemagic.yaml.
+# Signing creds arrive as per-build env vars (see cm-build.yaml header).
+# Mirrors scripts/lib/gh-build-flutter.yml: exports both dart-defines and the
+# ANDROID_KEYSTORE_* env names so whichever the project's build.gradle reads works.
+workflows:
+  android-release:
+    name: Android Release Build (Flutter)
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Flutter pub get
+        script: |
+          flutter pub get
+      - name: Decode keystore
+        script: |
+          mkdir -p android/app
+          echo "$MYAPP_RELEASE_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          ls -lh android/app/release.keystore
+      - name: Build AAB + APK
+        script: |
+          export ANDROID_KEYSTORE_PATH="$CM_BUILD_DIR/android/app/release.keystore"
+          export ANDROID_KEYSTORE_PASSWORD="$MYAPP_RELEASE_STORE_PASSWORD"
+          export ANDROID_KEY_ALIAS="$MYAPP_RELEASE_KEY_ALIAS"
+          export ANDROID_KEY_PASSWORD="$MYAPP_RELEASE_KEY_PASSWORD"
+          # Same signing config (env-first in build.gradle.kts) → both artefacts
+          # are signed with the release key. Dart-defines mirror the env for
+          # projects whose build.gradle reads defines instead.
+          DEFINES="--dart-define=KEYSTORE_PATH=$ANDROID_KEYSTORE_PATH --dart-define=STORE_PASS=$MYAPP_RELEASE_STORE_PASSWORD --dart-define=KEY_ALIAS=$MYAPP_RELEASE_KEY_ALIAS --dart-define=KEY_PASS=$MYAPP_RELEASE_KEY_PASSWORD"
+          flutter build appbundle --release $DEFINES
+          flutter build apk --release $DEFINES
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/flutter-apk/app-release.apk

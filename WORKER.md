@@ -1,4 +1,4 @@
-# Bоок оf Rа worker
+# Mirror of Ra worker
 
 `worker.js` is a Cloudflare Worker compatible with the app's `M0`–`M3`
 protocol. It receives bootstrap data, token refreshes, telemetry and engagement

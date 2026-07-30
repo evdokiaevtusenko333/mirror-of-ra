@@ -118,7 +118,7 @@ class _LoaderScreenState extends State<LoaderScreen>
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Bоок оf Rа',
+                      'Mirror of Ra',
                       style: TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.w900,

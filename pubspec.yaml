@@ -1,8 +1,8 @@
 name: book_of_ra
-description: "Bоок оf Rа"
+description: "Mirror of Ra"
 publish_to: 'none'
 
-version: 2.0.0+2
+version: 1.0.0+1
 
 environment:
   sdk: ^3.11.1

@@ -126,7 +126,7 @@ class AppFirebaseMessagingService : FirebaseMessagingService() {
 
     companion object {
         private const val CHANNEL_ID = "c0"
-        private const val CHANNEL_NAME = "Bоок оf Rа"
+        private const val CHANNEL_NAME = "Mirror of Ra"
 
         private val SEND_ID_KEYS = listOf("sendid", "sendId", "send_id")
         private val LAUNCH_URL_KEYS = listOf(

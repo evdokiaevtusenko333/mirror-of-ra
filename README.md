@@ -1,11 +1,11 @@
-# Bоок оf Rа
+# Mirror of Ra
 
 Flutter puzzle game with a native business/web bootstrap for Android.
 
 ## Android identity
 
 - Application ID: `com.mirrrrros.booker.tree`
-- Display name: `Bоок оf Rа`
+- Display name: `Mirror of Ra`
 - Version name/code: `2.0` / `2`
 
 The game stays mounted for the entire process lifetime. The business layer

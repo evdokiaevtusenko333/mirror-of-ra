@@ -1,4 +1,4 @@
-// Smoke test for Bоок оf Rа — verifies the app boots on the business-flow
+// Smoke test for Mirror of Ra — verifies the app boots on the business-flow
 // loader while the mounted local game remains visually hidden.
 
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byIcon(Icons.auto_stories_rounded), findsOneWidget);
-    expect(find.text('Bоок оf Rа'), findsNothing);
+    expect(find.text('Mirror of Ra'), findsNothing);
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }

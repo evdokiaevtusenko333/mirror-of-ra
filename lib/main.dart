@@ -33,7 +33,7 @@ class BookOfRaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bоок оf Rа',
+      title: 'Mirror of Ra',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       home: AppFlowScreen(

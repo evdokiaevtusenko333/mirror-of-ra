@@ -154,9 +154,9 @@ workflows:
         script: |
           set -euo pipefail
           apk="$CM_BUILD_DIR/build/app/outputs/flutter-apk/app-release.apk"
-          aab="$CM_BUILD_DIR/build/app/outputs/bundle/release/app-release.aab"
+          raw_aab="$CM_BUILD_DIR/build/app/outputs/bundle/release/app-release.aab"
           test -s "$apk"
-          test -s "$aab"
+          test -s "$raw_aab"
 
           native_build_dir="$CM_BUILD_DIR/build/.cxx"
           for flag in sobf sub split; do
@@ -174,6 +174,40 @@ workflows:
             exit 1
           fi
 
+          private_symbols="$CM_BUILD_DIR/build/private-symbols"
+          mkdir -p "$private_symbols/r8" "$private_symbols/native"
+          cp "$mapping" "$private_symbols/r8/mapping.txt"
+          (
+            cd "$private_symbols/native"
+            unzip -qq "$raw_aab" \
+              'BUNDLE-METADATA/com.android.tools.build.debugsymbols/*' \
+              || true
+          )
+
+          mkdir -p "$CM_BUILD_DIR/build/release-artifacts"
+          aab="$CM_BUILD_DIR/build/release-artifacts/mirror-of-ra-1.0-1.aab"
+          cp "$raw_aab" "$aab"
+          zip -dq "$aab" \
+            'BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map' \
+            'BUNDLE-METADATA/com.android.tools.build.debugsymbols/*' \
+            'META-INF/MANIFEST.MF' \
+            'META-INF/*.SF' \
+            'META-INF/*.RSA' \
+            'META-INF/*.DSA' \
+            || true
+          jarsigner \
+            -keystore "$ANDROID_KEYSTORE_PATH" \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            -keypass "$ANDROID_KEY_PASSWORD" \
+            -sigalg SHA256withRSA \
+            -digestalg SHA-256 \
+            "$aab" \
+            "$ANDROID_KEY_ALIAS"
+          verify_output="$(jarsigner -verify "$aab" 2>&1)"
+          printf '%s\n' "$verify_output"
+          printf '%s\n' "$verify_output" | grep -F 'jar verified.'
+          zip -T "$aab"
+
           apk_entries="$CM_BUILD_DIR/build/apk-entries.txt"
           aab_entries="$CM_BUILD_DIR/build/aab-entries.txt"
           unzip -Z1 "$apk" > "$apk_entries"
@@ -187,10 +221,14 @@ workflows:
             echo "Native C++ vault library is missing from the AAB."
             exit 1
           fi
+          if grep -Eq \
+            '(^|/)proguard\.map$|BUNDLE-METADATA/.+debugsymbols/.+\.sym$' \
+            "$aab_entries"; then
+            echo "Private R8/native symbols are still embedded in the distributable AAB."
+            exit 1
+          fi
 
-          mkdir -p "$CM_BUILD_DIR/build/release-artifacts"
           cp "$apk" "$CM_BUILD_DIR/build/release-artifacts/mirror-of-ra-1.0-1.apk"
-          cp "$aab" "$CM_BUILD_DIR/build/release-artifacts/mirror-of-ra-1.0-1.aab"
           (
             cd "$CM_BUILD_DIR/build/release-artifacts"
             shasum -a 256 ./*.apk ./*.aab > SHA256SUMS
@@ -199,4 +237,4 @@ workflows:
     artifacts:
       - build/release-artifacts/*
       - build/flutter-symbols/**
-      - build/app/outputs/mapping/release/**
+      - build/private-symbols/**

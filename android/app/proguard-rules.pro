@@ -1,11 +1,11 @@
 # MainActivity is part of the exported JNI symbol, and NativeBridgeValues is
 # resolved by its exact binary name from C++. Everything else remains eligible
 # for R8 shrinking, optimization, renaming and package repacking.
--keepnames class com.mirrrrros.booker.tree.MainActivity
--keepclassmembers class com.mirrrrros.booker.tree.MainActivity {
+-keepnames class com.bookingger.scrabeus.chillyy.MainActivity
+-keepclassmembers class com.bookingger.scrabeus.chillyy.MainActivity {
     native <methods>;
 }
--keep,allowoptimization class com.mirrrrros.booker.tree.NativeBridgeValues {
+-keep,allowoptimization class com.bookingger.scrabeus.chillyy.NativeBridgeValues {
     public static <methods>;
 }
 

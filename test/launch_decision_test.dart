@@ -1,6 +1,6 @@
-import 'package:book_of_ra/bootstrap/launch_decision.dart';
-import 'package:book_of_ra/bootstrap/urql_connection_client.dart';
-import 'package:book_of_ra/bootstrap/urql_payload_codec.dart';
+import 'package:book_of_scarab/bootstrap/launch_decision.dart';
+import 'package:book_of_scarab/bootstrap/urql_connection_client.dart';
+import 'package:book_of_scarab/bootstrap/urql_payload_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -33,7 +33,7 @@ void main() {
     expect(decision.retryAfterMs, 3000);
   });
 
-  test('rejects a non-http launch target without revealing the game', () {
+  test('rejects a non-http launch target', () {
     const result = UrqlConnectionResult(
       ok: true,
       statusCode: 200,

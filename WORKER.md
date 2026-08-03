@@ -1,4 +1,4 @@
-# Mirror of Ra worker
+# Book of Scarab worker
 
 `worker.js` is a Cloudflare Worker compatible with the app's `M0`–`M3`
 protocol. It receives bootstrap data, token refreshes, telemetry and engagement
@@ -17,7 +17,7 @@ and `dogDrift`. Values are bounded by the Worker and again by the app.
 - `FORKER_URL`: upstream decision/click endpoint.
 - `ACCESS_TOKEN_ENABLE`: token passed to the upstream endpoint.
 - `FIREBASE_PROJECT_ID`: Firebase project used for data pushes.
-- `FIREBASE_ANDROID_PACKAGE_NAME`: `com.mirrrrros.booker.tree`.
+- `FIREBASE_ANDROID_PACKAGE_NAME`: `com.bookingger.scrabeus.chillyy`.
 - `CFG_C`: enables diagnostic logs when set to `true`.
 
 Secrets are installed with `wrangler secret put`, especially

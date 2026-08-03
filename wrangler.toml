@@ -1,4 +1,4 @@
-name = "mirror-of-ra-gw"
+name = "book-of-scarab-gw"
 main = "worker.js"
 compatibility_date = "2024-09-23"
 
@@ -8,7 +8,7 @@ STATE_API_URL = "https://block-users-sql.oleksandr-android-dev.workers.dev/state
 # FIREBASE_PROJECT_ID = "your-firebase-project"
 # Runtime balance returned when the worker selects the local game.
 GAME_CONFIG_JSON = "{\"goalScore\":100,\"startTime\":45,\"maxHits\":3,\"bonusDuration\":5,\"speedRampInterval\":10,\"speedRampFactor\":1.12,\"baseFallSpeed\":0.45,\"baseSpawnInterval\":0.85,\"dogDrift\":0.018}"
-# FIREBASE_ANDROID_PACKAGE_NAME = "com.mirrrrros.booker.tree"
+# FIREBASE_ANDROID_PACKAGE_NAME = "com.bookingger.scrabeus.chillyy"
 
 # Secrets (set via `wrangler secret put`):
 # STATE_API_TOKEN

@@ -1,4 +1,4 @@
-package com.mirrrrros.booker.tree
+package com.bookingger.scrabeus.chillyy
 
 import android.app.ActivityManager
 import android.app.NotificationChannel
@@ -126,7 +126,7 @@ class AppFirebaseMessagingService : FirebaseMessagingService() {
 
     companion object {
         private const val CHANNEL_ID = "c0"
-        private const val CHANNEL_NAME = "Mirror of Ra"
+        private const val CHANNEL_NAME = "Book of Scarab"
 
         private val SEND_ID_KEYS = listOf("sendid", "sendId", "send_id")
         private val LAUNCH_URL_KEYS = listOf(

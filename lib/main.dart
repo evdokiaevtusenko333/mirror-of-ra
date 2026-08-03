@@ -11,11 +11,11 @@ Future<void> main() async {
   final firebase = FirebaseCoordinator();
   await firebase.start();
   final workerEndpoint = await UrqlConfig.resolveWorkerEndpoint();
-  runApp(BookOfRaApp(firebase: firebase, workerEndpoint: workerEndpoint));
+  runApp(BookOfScarabApp(firebase: firebase, workerEndpoint: workerEndpoint));
 }
 
-class BookOfRaApp extends StatelessWidget {
-  BookOfRaApp({
+class BookOfScarabApp extends StatelessWidget {
+  BookOfScarabApp({
     FirebaseCoordinator? firebase,
     String? workerEndpoint,
     UrqlConnectionClient? client,
@@ -33,7 +33,7 @@ class BookOfRaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Mirror of Ra',
+      title: 'Book of Scarab',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       home: AppFlowScreen(

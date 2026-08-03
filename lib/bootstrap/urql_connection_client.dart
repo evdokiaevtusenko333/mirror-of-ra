@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'native_endpoint.dart';
-
 class UrqlConfig {
-  static const workerEndpoint = '';
+  static const workerEndpoint = String.fromEnvironment('WORKER_ENDPOINT');
+  static const adjustAppToken = String.fromEnvironment(
+    'ADJUST_APP_TOKEN',
+    defaultValue: 'q5unfritdxxc',
+  );
 
   static const loggingEnabled = bool.fromEnvironment(
     'CFG_C',
@@ -13,15 +15,11 @@ class UrqlConfig {
   );
 
   static Future<String> resolveWorkerEndpoint() async {
-    final nativeEndpoint = await resolveNativeWorkerEndpoint();
-    if (nativeEndpoint.isNotEmpty) {
-      return nativeEndpoint;
-    }
-    return '';
+    return workerEndpoint.trim();
   }
 
   static Future<String> resolveAdjustAppToken() async {
-    return (await resolveNativeAdjustToken()).trim();
+    return adjustAppToken.trim();
   }
 }
 

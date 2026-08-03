@@ -1,8 +1,8 @@
-name: book_of_ra
-description: "Mirror of Ra"
+name: book_of_scarab
+description: "Book of Scarab"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.11.1

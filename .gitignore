@@ -37,6 +37,7 @@ android/app/*.keystore
 
 # ----- Android local config (keystore creds, SDK path) -----
 android/local.properties
+android/key.properties
 android/keystore.properties
 keystore.properties
 android/gradle.properties.local

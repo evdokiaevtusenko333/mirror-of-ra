@@ -1,4 +1,4 @@
-/// All tunable constants for Mirror of Ra live here (no magic numbers in widgets).
+/// All tunable constants for Book of Scarab live here.
 class GameConfig {
   // Splash duration. 8000 is the rule #13 floor, but on a loaded emulator the
   // Loader can still auto-transition to Menu before test-ui's first capture

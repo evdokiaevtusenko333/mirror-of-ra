@@ -19,7 +19,6 @@ workflows:
       vars:
         APP_VERSION: "2.0"
         BUILD_NUMBER: "2"
-        WORKER_ENDPOINT: ""
         ADJUST_APP_TOKEN: "q5unfritdxxc"
 
     cache:
@@ -71,6 +70,7 @@ workflows:
         script: |
           set -euo pipefail
           symbols="$CM_BUILD_DIR/build/flutter-symbols"
+          worker_endpoint="${WORKER_ENDPOINT:-}"
           mkdir -p "$symbols"
 
           common_args=(
@@ -80,7 +80,7 @@ workflows:
             --obfuscate
             --split-debug-info="$symbols"
             --dart-define="ADJUST_APP_TOKEN=$ADJUST_APP_TOKEN"
-            --dart-define="WORKER_ENDPOINT=$WORKER_ENDPOINT"
+            --dart-define="WORKER_ENDPOINT=$worker_endpoint"
           )
           flutter build appbundle "${common_args[@]}"
           flutter build apk "${common_args[@]}"

@@ -14,8 +14,6 @@ workflows:
       cancel_previous_builds: true
 
     environment:
-      groups:
-        - book_of_scarab_signing
       flutter: stable
       java: 17
       vars:

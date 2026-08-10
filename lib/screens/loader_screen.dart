@@ -84,7 +84,10 @@ class _LoaderScreenState extends State<LoaderScreen>
             child: FadeTransition(
               opacity: _enter,
               child: ScaleTransition(
-                scale: CurvedAnimation(parent: _enter, curve: Curves.elasticOut),
+                scale: CurvedAnimation(
+                  parent: _enter,
+                  curve: Curves.elasticOut,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -115,7 +118,7 @@ class _LoaderScreenState extends State<LoaderScreen>
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'MIRROR OF RA',
+                      'Book of Scarab',
                       style: TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.w900,
@@ -161,8 +164,9 @@ class _LoaderScreenState extends State<LoaderScreen>
                         value: _progress.value,
                         minHeight: 4,
                         backgroundColor: AppTheme.bgDeep,
-                        valueColor:
-                            const AlwaysStoppedAnimation<Color>(AppTheme.sun),
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                          AppTheme.sun,
+                        ),
                       ),
                     ),
                   ),
@@ -194,18 +198,20 @@ class _LoaderScreenState extends State<LoaderScreen>
       [320.0, 620.0, 0.22],
     ];
     return spots
-        .map((s) => Positioned(
-              left: s[0],
-              top: s[1],
-              child: Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppTheme.sun.withValues(alpha: s[2]),
-                ),
+        .map(
+          (s) => Positioned(
+            left: s[0],
+            top: s[1],
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppTheme.sun.withValues(alpha: s[2]),
               ),
-            ))
+            ),
+          ),
+        )
         .toList();
   }
 }

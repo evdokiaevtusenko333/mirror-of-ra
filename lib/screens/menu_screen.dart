@@ -30,8 +30,10 @@ class _MenuScreenState extends State<MenuScreen>
   @override
   void initState() {
     super.initState();
-    _spin = AnimationController(vsync: this, duration: const Duration(seconds: 16))
-      ..repeat();
+    _spin = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 16),
+    )..repeat();
   }
 
   @override
@@ -123,7 +125,7 @@ class _MenuScreenState extends State<MenuScreen>
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'MIRROR OF RA',
+                        'Book of Scarab',
                         style: TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w900,
@@ -153,8 +155,10 @@ class _MenuScreenState extends State<MenuScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _rule(Icons.wb_sunny, 'ROUTE THE SUN RAY'),
-                            _rule(Icons.auto_awesome,
-                                'HIT SCARAB · OBELISK · CRYSTAL'),
+                            _rule(
+                              Icons.auto_awesome,
+                              'HIT SCARAB · OBELISK · CRYSTAL',
+                            ),
                             _rule(Icons.dangerous, 'AVOID CURSED TILES'),
                           ],
                         ),

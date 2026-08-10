@@ -15,6 +15,11 @@ build/
 .pnpm-debug.log
 *.jsbundle
 
+# ----- Flutter / Dart generated state -----
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
 # ----- Android build outputs -----
 android/.gradle/
 android/build/
@@ -32,6 +37,7 @@ android/app/*.keystore
 
 # ----- Android local config (keystore creds, SDK path) -----
 android/local.properties
+android/key.properties
 android/keystore.properties
 keystore.properties
 android/gradle.properties.local

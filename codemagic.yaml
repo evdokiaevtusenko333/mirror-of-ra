@@ -1,6 +1,6 @@
 workflows:
   android-release:
-    name: Book of Scarab 2.0 (2) — Android
+    name: Book of Scarab 4.0 (4) — Android
     instance_type: mac_mini_m2
     max_build_duration: 60
 
@@ -17,9 +17,9 @@ workflows:
       flutter: stable
       java: 17
       vars:
-        APP_VERSION: "2.0"
-        BUILD_NUMBER: "2"
-        ADJUST_APP_TOKEN: "q5unfritdxxc"
+        APP_VERSION: "4.0"
+        BUILD_NUMBER: "4"
+        ADJUST_APP_TOKEN: "tn069s68g3k0"
 
     cache:
       cache_paths:
@@ -88,9 +88,9 @@ workflows:
           artifacts_dir="$CM_BUILD_DIR/build/release-artifacts"
           mkdir -p "$artifacts_dir"
           cp "$CM_BUILD_DIR/build/app/outputs/bundle/release/app-release.aab" \
-            "$artifacts_dir/book-of-scarab-2.0-2.aab"
+            "$artifacts_dir/book-of-scarab-4.0-4.aab"
           cp "$CM_BUILD_DIR/build/app/outputs/flutter-apk/app-release.apk" \
-            "$artifacts_dir/book-of-scarab-2.0-2.apk"
+            "$artifacts_dir/book-of-scarab-4.0-4.apk"
           (
             cd "$artifacts_dir"
             shasum -a 256 ./*.apk ./*.aab > SHA256SUMS

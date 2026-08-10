@@ -1,8 +1,11 @@
-package com.bookingger.scrabeus.chillyy
+package com.mirrrrros.booker.tree
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.google.android.gms.tasks.Tasks
@@ -12,7 +15,6 @@ import com.google.firebase.messaging.FirebaseMessaging
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 class MainActivity : FlutterActivity() {
@@ -43,6 +45,9 @@ class MainActivity : FlutterActivity() {
                     "m0" -> {
                         result.success(PushIntentRelay.consumePendingSendId())
                     }
+                    "m2" -> {
+                        InstallReferrerBridge.collect(applicationContext, result)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -70,72 +75,118 @@ class MainActivity : FlutterActivity() {
     }
 }
 
-object NativeBridgeValues {
-    @Volatile
-    private var lastInstallReferrerStatus = "n0"
+object InstallReferrerBridge {
+    private const val LOG_TAG = "InstallReferrerBridge"
+    private const val RETRY_DELAY_MS = 1_000L
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val pendingResults = mutableListOf<MethodChannel.Result>()
+    private var client: InstallReferrerClient? = null
+    private var connecting = false
+    private var retryScheduled = false
+    private var cachedResponse: Map<String, String>? = null
 
     @JvmStatic
-    fun v1(context: Context): String {
-        val latch = CountDownLatch(1)
-        var value = ""
-        var client: InstallReferrerClient? = null
-        var status = "s0"
+    fun collect(context: Context, result: MethodChannel.Result) {
+        Log.i(LOG_TAG, "collect cached=${cachedResponse != null} pending=${pendingResults.size}")
+        val cached = cachedResponse
+        if (cached != null) {
+            result.success(cached)
+            return
+        }
 
-        return try {
-            client = InstallReferrerClient.newBuilder(context.applicationContext).build()
-            client.startConnection(object : InstallReferrerStateListener {
+        pendingResults.add(result)
+        if (!connecting && !retryScheduled) {
+            connect(context.applicationContext)
+        }
+    }
+
+    private fun connect(context: Context) {
+        Log.i(LOG_TAG, "connect")
+        retryScheduled = false
+        connecting = true
+        closeClient()
+
+        try {
+            val nextClient = InstallReferrerClient.newBuilder(context).build()
+            client = nextClient
+            nextClient.startConnection(object : InstallReferrerStateListener {
                 override fun onInstallReferrerSetupFinished(responseCode: Int) {
-                    try {
-                        status = when (responseCode) {
-                            InstallReferrerClient.InstallReferrerResponse.OK -> {
-                                value = client.installReferrer.installReferrer.orEmpty()
-                                if (value.isEmpty()) "o0" else "o1"
+                    Log.i(LOG_TAG, "setup code=$responseCode")
+                    connecting = false
+                    when (responseCode) {
+                        InstallReferrerClient.InstallReferrerResponse.OK -> {
+                            try {
+                                val value = nextClient.installReferrer.installReferrer.orEmpty()
+                                Log.i(LOG_TAG, "value chars=${value.length}")
+                                complete(value, if (value.isEmpty()) "o0" else "o1")
+                            } catch (_: Throwable) {
+                                scheduleRetry(context)
+                            } finally {
+                                closeClient()
                             }
-                            InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED ->
-                                "r1"
-                            InstallReferrerClient.InstallReferrerResponse.SERVICE_UNAVAILABLE ->
-                                "r2"
-                            InstallReferrerClient.InstallReferrerResponse.DEVELOPER_ERROR ->
-                                "r3"
-                            else -> "r$responseCode"
                         }
-                    } catch (error: Throwable) {
-                        value = ""
-                        status = "e0"
-                    } finally {
-                        latch.countDown()
+                        InstallReferrerClient.InstallReferrerResponse.SERVICE_UNAVAILABLE -> {
+                            closeClient()
+                            scheduleRetry(context)
+                        }
+                        InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED -> {
+                            closeClient()
+                            complete("", "r1")
+                        }
+                        InstallReferrerClient.InstallReferrerResponse.DEVELOPER_ERROR -> {
+                            closeClient()
+                            complete("", "r3")
+                        }
+                        else -> {
+                            closeClient()
+                            scheduleRetry(context)
+                        }
                     }
                 }
 
                 override fun onInstallReferrerServiceDisconnected() {
-                    status = "d0"
-                    latch.countDown()
+                    Log.w(LOG_TAG, "disconnected")
+                    connecting = false
+                    closeClient()
+                    scheduleRetry(context)
                 }
             })
-            if (!latch.await(5, TimeUnit.SECONDS)) {
-                status = "t0"
-            }
-            lastInstallReferrerStatus = status
-            value
-        } catch (error: Throwable) {
-            lastInstallReferrerStatus = "e1"
-            ""
-        } finally {
-            try {
-                client?.endConnection()
-            } catch (_: Throwable) {
-            }
+        } catch (_: Throwable) {
+            Log.w(LOG_TAG, "connect failed")
+            connecting = false
+            closeClient()
+            scheduleRetry(context)
         }
     }
 
-    @JvmStatic
-    fun v2(context: Context): String {
-        if (lastInstallReferrerStatus == "n0") {
-            v1(context)
+    private fun scheduleRetry(context: Context) {
+        if (pendingResults.isEmpty() || retryScheduled) {
+            return
         }
-        return lastInstallReferrerStatus
+        retryScheduled = true
+        Log.i(LOG_TAG, "retry scheduled")
+        mainHandler.postDelayed({ connect(context) }, RETRY_DELAY_MS)
     }
 
+    private fun complete(value: String, status: String) {
+        Log.i(LOG_TAG, "complete status=$status chars=${value.length}")
+        val response = mapOf("value" to value, "status" to "$status:s=c2")
+        cachedResponse = response
+        val results = pendingResults.toList()
+        pendingResults.clear()
+        results.forEach { it.success(response) }
+    }
+
+    private fun closeClient() {
+        try {
+            client?.endConnection()
+        } catch (_: Throwable) {
+        }
+        client = null
+    }
+}
+
+object NativeBridgeValues {
     private fun ensureFirebase(context: Context): Boolean {
         return try {
             val appContext = context.applicationContext

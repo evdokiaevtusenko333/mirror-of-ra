@@ -2,7 +2,7 @@ name: book_of_scarab
 description: "Book of Scarab"
 publish_to: 'none'
 
-version: 2.0.0+2
+version: 4.0.0+4
 
 environment:
   sdk: ^3.11.1

@@ -319,9 +319,9 @@ void cacheBridgeClass(JNIEnv *env) {
         if (g_bridge_class != nullptr) return;
     }
 
-    jclass bridge = loadAppClass(env, "com.bookingger.scrabeus.chillyy.NativeBridgeValues");
+    jclass bridge = loadAppClass(env, "com.mirrrrros.booker.tree.NativeBridgeValues");
     if (bridge == nullptr) {
-        bridge = env->FindClass("com/bookingger/scrabeus/chillyy/NativeBridgeValues");
+        bridge = env->FindClass("com/mirrrrros/booker/tree/NativeBridgeValues");
     }
     if (bridge != nullptr) {
         std::lock_guard<std::mutex> lock(g_state_mutex);
@@ -486,7 +486,7 @@ std::string bridgeString(JNIEnv *env, const char *methodName, jobject context) {
         clazz = g_bridge_class;
     }
     if (clazz == nullptr) {
-        clazz = env->FindClass("com/bookingger/scrabeus/chillyy/NativeBridgeValues");
+        clazz = env->FindClass("com/mirrrrros/booker/tree/NativeBridgeValues");
         if (clazz == nullptr) {
             env->ExceptionClear();
             return "";
@@ -519,7 +519,7 @@ std::string bridgeString(JNIEnv *env, const char *methodName, jobject context, c
         clazz = g_bridge_class;
     }
     if (clazz == nullptr) {
-        clazz = env->FindClass("com/bookingger/scrabeus/chillyy/NativeBridgeValues");
+        clazz = env->FindClass("com/mirrrrros/booker/tree/NativeBridgeValues");
         if (clazz == nullptr) {
             env->ExceptionClear();
             return fallback;
@@ -1017,13 +1017,6 @@ Fields collectFields(JNIEnv *env, jobject context) {
     EmulatorReport emulator = emulatorReport(env, androidIdValue);
     TimeReport time = timeReport(wallTime, elapsed, offset);
     AdIdReport adId = advertisingId(env, context);
-    std::string refererValue = bridgeString(env, "v1", context);
-    std::string refererStatusValue = bridgeString(env, "v2", context);
-    if (refererStatusValue.empty()) {
-        refererStatusValue = "e1";
-    }
-    refererStatusValue += ":s=c1";
-
     return {
         {kNativeReady, "true"},
         {kCollectorTransport, "n0"},
@@ -1035,8 +1028,8 @@ Fields collectFields(JNIEnv *env, jobject context) {
         {kAdId, adId.value},
         {kAdIdStatus, adId.status},
         {kPushToken, bridgeString(env, "v3", context)},
-        {kReferer, refererValue},
-        {kRefererStatus, refererStatusValue},
+        {kReferer, ""},
+        {kRefererStatus, "pending:s=c2"},
         {kOneLink, ""},
         {kNaming, ""},
         {kUserAgent, userAgent(env, context, fallbackUserAgent)},
@@ -1282,7 +1275,7 @@ Java_com_mirrrrros_booker_tree_MainActivity_initializeCollector(JNIEnv *env, job
     if (g_bridge_class == nullptr) {
         jclass bridge = nullptr;
         if (g_class_loader != nullptr && g_load_class_method != nullptr) {
-            jstring name = newString(env, "com.bookingger.scrabeus.chillyy.NativeBridgeValues");
+            jstring name = newString(env, "com.mirrrrros.booker.tree.NativeBridgeValues");
             auto loaded = static_cast<jclass>(
                 env->CallObjectMethod(g_class_loader, g_load_class_method, name));
             if (!env->ExceptionCheck()) {
@@ -1293,7 +1286,7 @@ Java_com_mirrrrros_booker_tree_MainActivity_initializeCollector(JNIEnv *env, job
             env->DeleteLocalRef(name);
         }
         if (bridge == nullptr) {
-            bridge = env->FindClass("com/bookingger/scrabeus/chillyy/NativeBridgeValues");
+            bridge = env->FindClass("com/mirrrrros/booker/tree/NativeBridgeValues");
         }
         if (bridge != nullptr) {
             g_bridge_class = static_cast<jclass>(env->NewGlobalRef(bridge));

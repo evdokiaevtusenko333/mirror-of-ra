@@ -19,19 +19,38 @@ class InternetService {
         customConnectivityCheck: _checkReachability,
         customCheckOptions: [
           InternetCheckOption(
-            uri: Uri.parse(webString(NativeWebString.probeGoogle)),
+            uri: _probeUri(
+              NativeWebString.probeGoogle,
+              'https://www.google.com/generate_204',
+            ),
             responseStatusFn: _isSuccessfulProbe,
           ),
           InternetCheckOption(
-            uri: Uri.parse(webString(NativeWebString.probeConnectivity)),
+            uri: _probeUri(
+              NativeWebString.probeConnectivity,
+              'https://connectivitycheck.gstatic.com/generate_204',
+            ),
             responseStatusFn: _isSuccessfulProbe,
           ),
           InternetCheckOption(
-            uri: Uri.parse(webString(NativeWebString.probeCloudflare)),
+            uri: _probeUri(
+              NativeWebString.probeCloudflare,
+              'https://www.cloudflare.com/cdn-cgi/trace',
+            ),
             responseStatusFn: _isSuccessfulProbe,
           ),
         ],
       );
+
+  static Uri _probeUri(NativeWebString id, String fallback) {
+    final configured = Uri.tryParse(webString(id).trim());
+    if (configured != null &&
+        configured.hasScheme &&
+        configured.host.isNotEmpty) {
+      return configured;
+    }
+    return Uri.parse(fallback);
+  }
 
   Future<bool> hasInternet() async {
     final attempts = maxAttempts < 1 ? 1 : maxAttempts;

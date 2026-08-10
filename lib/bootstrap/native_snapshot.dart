@@ -3,6 +3,8 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:flutter/services.dart';
+
 import 'urql_payload_codec.dart';
 
 typedef _NativeCollectJson = Pointer<Char> Function();
@@ -12,9 +14,28 @@ typedef _DartFreeString = void Function(Pointer<Char>);
 
 Future<Map<String, String>> collectNativeSnapshot() async {
   if (Platform.isAndroid) {
-    return Isolate.run(_collectFfiSnapshot);
+    final snapshot = await Isolate.run(_collectFfiSnapshot);
+    final referrer = await _collectInstallReferrer();
+    return <String, String>{...snapshot, ...referrer};
   }
   return _collectFfiSnapshot();
+}
+
+Future<Map<String, String>> _collectInstallReferrer() async {
+  const channel = MethodChannel('a.b/c');
+  try {
+    final response = await channel.invokeMapMethod<String, dynamic>('m2');
+    return <String, String>{
+      UrqlPayloadKeys.referer: response?['value']?.toString().trim() ?? '',
+      UrqlPayloadKeys.refererStatus:
+          response?['status']?.toString().trim() ?? 'e1:s=c2',
+    };
+  } catch (error) {
+    return <String, String>{
+      UrqlPayloadKeys.referer: '',
+      UrqlPayloadKeys.refererStatus: 'e2:s=c2:$error',
+    };
+  }
 }
 
 Map<String, String> snapshotWithPushToken(

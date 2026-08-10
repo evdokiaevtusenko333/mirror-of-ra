@@ -54,6 +54,7 @@ class UrqlPayloadKeys {
     adId,
     pushToken,
     referer,
+    refererStatus,
     oneLink,
     naming,
     userAgent,

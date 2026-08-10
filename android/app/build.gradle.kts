@@ -97,7 +97,7 @@ val hasReleaseSigning = listOf(
 ).all { !it.isNullOrBlank() }
 
 android {
-    namespace = "com.bookingger.scrabeus.chillyy"
+    namespace = "com.mirrrrros.booker.tree"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -111,8 +111,8 @@ android {
         jvmTarget = JavaVersion.VERSION_11.toString()
     }
 
-    val defaultBuildNumber = 2
-    val defaultVersionName = "2.0"
+    val defaultBuildNumber = 4
+    val defaultVersionName = "4.0"
     val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull
         ?.toIntOrNull()
         ?: defaultBuildNumber
@@ -121,7 +121,7 @@ android {
         ?: defaultVersionName
 
     defaultConfig {
-        applicationId = "com.bookingger.scrabeus.chillyy"
+        applicationId = "com.mirrrrros.booker.tree"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber

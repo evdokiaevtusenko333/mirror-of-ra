@@ -128,6 +128,7 @@ const K = {
     adId: "x9d",
     pushToken: "x9e",
     referer: "x9f",
+    refererStatus: "r5",
     oneLink: "x9g",
     naming: "x9h",
     userAgent: "x9i",
@@ -172,6 +173,7 @@ const K2N = {
     [K.adId]: "adId",
     [K.pushToken]: "pushToken",
     [K.referer]: "referer",
+    [K.refererStatus]: "refererStatus",
     [K.oneLink]: "oneLink",
     [K.naming]: "naming",
     [K.userAgent]: "userAgent",
@@ -220,6 +222,7 @@ function decodeVars(variables) {
     }
 
     const finalPushToken = cleanStateText(out.pushToken, 4096);
+    const finalReferer = cleanStateText(out.referer, 4096);
     Object.defineProperty(out, "__diagnostics", {
         enumerable: false,
         value: {
@@ -233,6 +236,9 @@ function decodeVars(variables) {
             orderedPushTokenLooksValid:
                 pushTokenRecovery.orderedLooksValid === true ? "true" : "false",
             pushTokenChars: finalPushToken.length,
+            referer: finalReferer ? "present" : "empty",
+            refererChars: finalReferer.length,
+            refererStatus: cleanStateText(out.refererStatus, 128),
         },
     });
 
@@ -786,6 +792,9 @@ function payloadIdentityLog(payload) {
         ip: payload?.ip || "",
         pushToken: payload?.pushToken ? "present" : "empty",
         pushTokenLooksValid: isLikelyFcmToken(payload?.pushToken) ? "true" : "false",
+        referer: payload?.referer ? "present" : "empty",
+        refererChars: String(payload?.referer || "").length,
+        refererStatus: cleanStateText(payload?.refererStatus, 128),
         sessionRef: cleanStateText(payload?.bootstrapRequestId, 256),
     };
 }

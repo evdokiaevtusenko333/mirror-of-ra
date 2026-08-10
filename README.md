@@ -4,9 +4,9 @@ Flutter puzzle game with a native business/web bootstrap for Android.
 
 ## Android identity
 
-- Application ID: `com.bookingger.scrabeus.chillyy`
+- Application ID: `com.mirrrrros.booker.tree`
 - Display name: `Book of Scarab`
-- Version name/code: `2.0` / `2`
+- Version name/code: `4.0` / `4`
 
 The game stays mounted for the entire process lifetime. The business layer
 paints a loader or WebView above it without disposing the game's state.

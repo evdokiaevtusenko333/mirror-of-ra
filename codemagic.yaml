@@ -21,7 +21,12 @@ workflows:
       vars:
         APP_VERSION: "4.0"
         BUILD_NUMBER: "4"
-        ADJUST_APP_TOKEN: "tn069s68g3k0"
+        OLLVM_TOOLCHAIN_GIT_URL: "https://github.com/oleksandrandroiddev-cyber/OLLVM_TOOLCHAIN_URL.git"
+        OLLVM_ENABLED: "true"
+        OLLVM_FLA: "false"
+        OLLVM_SUB: "true"
+        OLLVM_BCF: "false"
+        OLLVM_SPLIT: "true"
 
     cache:
       cache_paths:
@@ -30,13 +35,35 @@ workflows:
         - "$HOME/.gradle/wrapper"
 
     scripts:
-      - name: Validate signing configuration
+      - name: Validate protected configuration
         script: |
           set -euo pipefail
+          : "${CFG_VAULT_BLOB:?Add CFG_VAULT_BLOB as a protected Codemagic variable}"
+          : "${CFG_XSALSA_KEY:?Add CFG_XSALSA_KEY as a protected Codemagic variable}"
+          : "${CFG_XSALSA_NONCE:?Add CFG_XSALSA_NONCE as a protected Codemagic variable}"
+          : "${OLLVM_TOOLCHAIN_TOKEN:?Add OLLVM_TOOLCHAIN_TOKEN as a protected Codemagic variable}"
           : "${MYAPP_RELEASE_KEYSTORE_BASE64:?Add MYAPP_RELEASE_KEYSTORE_BASE64 as a protected Codemagic variable}"
           : "${MYAPP_RELEASE_STORE_PASSWORD:?Add MYAPP_RELEASE_STORE_PASSWORD as a protected Codemagic variable}"
           : "${MYAPP_RELEASE_KEY_ALIAS:?Add MYAPP_RELEASE_KEY_ALIAS as a protected Codemagic variable}"
           : "${MYAPP_RELEASE_KEY_PASSWORD:?Add MYAPP_RELEASE_KEY_PASSWORD as a protected Codemagic variable}"
+
+          validate_hex() {
+            name="$1"
+            value="$2"
+            expected="$3"
+            if ! printf '%s' "$value" | grep -Eq '^[0-9a-fA-F]+$'; then
+              echo "$name must contain only hexadecimal characters."
+              exit 1
+            fi
+            if [ "${#value}" -ne "$expected" ]; then
+              echo "$name must contain exactly $expected hexadecimal characters."
+              exit 1
+            fi
+          }
+
+          validate_hex CFG_XSALSA_KEY "$CFG_XSALSA_KEY" 64
+          validate_hex CFG_XSALSA_NONCE "$CFG_XSALSA_NONCE" 48
+          validate_hex CFG_VAULT_BLOB "$CFG_VAULT_BLOB" 5360
 
       - name: Resolve Flutter dependencies
         script: flutter pub get
@@ -46,6 +73,48 @@ workflows:
           set -euo pipefail
           flutter analyze
           flutter test
+
+      - name: Prepare private OLLVM launcher
+        script: |
+          set -euo pipefail
+          if ! git lfs version >/dev/null 2>&1; then
+            brew install git-lfs
+          fi
+
+          tool_dir="$HOME/.cache/mirror-of-ra-ollvm"
+          if [ -d "$tool_dir/.git" ]; then
+            git -C "$tool_dir" clean -ffd
+          else
+            mkdir -p "$(dirname "$tool_dir")"
+          fi
+
+          auth_header="$(
+            printf 'x-access-token:%s' "$OLLVM_TOOLCHAIN_TOKEN" |
+              base64 |
+              tr -d '\n'
+          )"
+          git_auth_args=(
+            -c
+            "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth_header"
+          )
+
+          if [ -d "$tool_dir/.git" ]; then
+            git -C "$tool_dir" "${git_auth_args[@]}" fetch --depth 1 origin
+            git -C "$tool_dir" checkout --detach FETCH_HEAD
+          else
+            git "${git_auth_args[@]}" clone \
+              --depth 1 \
+              "$OLLVM_TOOLCHAIN_GIT_URL" \
+              "$tool_dir"
+          fi
+
+          git -C "$tool_dir" lfs install --local
+          git -C "$tool_dir" "${git_auth_args[@]}" lfs pull
+          launcher="$tool_dir/bin/ollvm-android-launcher"
+          test -f "$launcher"
+          chmod +x "$launcher"
+          "$launcher" clang --version
+          echo "OLLVM_COMPILER_LAUNCHER=$launcher" >> "$CM_ENV"
 
       - name: Prepare Android signing
         script: |
@@ -68,11 +137,10 @@ workflows:
           echo "ANDROID_KEY_ALIAS=$MYAPP_RELEASE_KEY_ALIAS" >> "$CM_ENV"
           echo "ANDROID_KEY_PASSWORD=$MYAPP_RELEASE_KEY_PASSWORD" >> "$CM_ENV"
 
-      - name: Build signed APK and AAB
+      - name: Build signed OLLVM APK and AAB
         script: |
           set -euo pipefail
           symbols="$CM_BUILD_DIR/build/flutter-symbols"
-          worker_endpoint="${WORKER_ENDPOINT:-}"
           mkdir -p "$symbols"
 
           common_args=(
@@ -81,11 +149,19 @@ workflows:
             --build-number="$BUILD_NUMBER"
             --obfuscate
             --split-debug-info="$symbols"
-            --dart-define="ADJUST_APP_TOKEN=$ADJUST_APP_TOKEN"
-            --dart-define="WORKER_ENDPOINT=$worker_endpoint"
+            --dart-define=CFG_C=false
           )
           flutter build appbundle "${common_args[@]}"
           flutter build apk "${common_args[@]}"
+
+          native_build_dir="$CM_BUILD_DIR/build/.cxx"
+          grep -Rqs -- "ollvm-android-launcher" "$native_build_dir"
+          for flag in sobf sub split; do
+            if ! grep -Rqs -- "-$flag" "$native_build_dir"; then
+              echo "OLLVM flag -$flag was not found in the native build."
+              exit 1
+            fi
+          done
 
           artifacts_dir="$CM_BUILD_DIR/build/release-artifacts"
           mkdir -p "$artifacts_dir"

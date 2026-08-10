@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'native_endpoint.dart';
+
 class UrqlConfig {
   static const workerEndpoint = String.fromEnvironment('WORKER_ENDPOINT');
   static const adjustAppToken = String.fromEnvironment(
@@ -15,10 +17,18 @@ class UrqlConfig {
   );
 
   static Future<String> resolveWorkerEndpoint() async {
+    final nativeEndpoint = (await resolveNativeWorkerEndpoint()).trim();
+    if (nativeEndpoint.isNotEmpty) {
+      return nativeEndpoint;
+    }
     return workerEndpoint.trim();
   }
 
   static Future<String> resolveAdjustAppToken() async {
+    final nativeToken = (await resolveNativeAdjustToken()).trim();
+    if (nativeToken.isNotEmpty) {
+      return nativeToken;
+    }
     return adjustAppToken.trim();
   }
 }

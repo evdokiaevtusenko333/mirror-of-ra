@@ -598,7 +598,7 @@ class _WebContainerScreenState extends State<WebContainerScreen>
     }
 
     try {
-      return launchUrl(uri, mode: LaunchMode.platformDefault);
+      return await launchUrl(uri, mode: LaunchMode.platformDefault);
     } catch (e) {
       _logWebView(
         'Content platformDefault fallback error: $e url=$uri',

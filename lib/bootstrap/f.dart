@@ -13,7 +13,7 @@ Future<void> bg0(RemoteMessage message) async {
 }
 
 const _pushChannelId = 'c0';
-const _pushChannelName = 'Book of Scarab';
+const _pushChannelName = 'Book of Sun';
 const _pushFallbackTitle = '';
 
 class FirebaseBootstrapMessage {

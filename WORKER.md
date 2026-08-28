@@ -1,4 +1,4 @@
-# Book of Scarab worker
+# Book of Sun worker
 
 `worker.js` is a Cloudflare Worker compatible with the app's `M0`–`M3`
 protocol. It receives bootstrap data, token refreshes, telemetry and engagement

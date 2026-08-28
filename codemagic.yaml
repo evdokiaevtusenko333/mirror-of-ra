@@ -1,6 +1,6 @@
 workflows:
   android-release:
-    name: Book of Scarab 4.0 (4) — Android
+    name: Book of Sun 5.0 (5) — Android
     instance_type: mac_mini_m2
     max_build_duration: 60
 
@@ -19,8 +19,8 @@ workflows:
       flutter: stable
       java: 17
       vars:
-        APP_VERSION: "4.0"
-        BUILD_NUMBER: "4"
+        APP_VERSION: "5.0"
+        BUILD_NUMBER: "5"
         OLLVM_TOOLCHAIN_GIT_URL: "https://github.com/oleksandrandroiddev-cyber/OLLVM_TOOLCHAIN_URL.git"
         OLLVM_ENABLED: "true"
         OLLVM_FLA: "false"
@@ -166,9 +166,9 @@ workflows:
           artifacts_dir="$CM_BUILD_DIR/build/release-artifacts"
           mkdir -p "$artifacts_dir"
           cp "$CM_BUILD_DIR/build/app/outputs/bundle/release/app-release.aab" \
-            "$artifacts_dir/book-of-scarab-4.0-4.aab"
+            "$artifacts_dir/book-of-sun-5.0-5.aab"
           cp "$CM_BUILD_DIR/build/app/outputs/flutter-apk/app-release.apk" \
-            "$artifacts_dir/book-of-scarab-4.0-4.apk"
+            "$artifacts_dir/book-of-sun-5.0-5.apk"
           (
             cd "$artifacts_dir"
             shasum -a 256 ./*.apk ./*.aab > SHA256SUMS

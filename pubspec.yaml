@@ -1,8 +1,8 @@
 name: book_of_scarab
-description: "Book of Scarab"
+description: "Book of Sun"
 publish_to: 'none'
 
-version: 4.0.0+4
+version: 5.0.0+5
 
 environment:
   sdk: ^3.11.1

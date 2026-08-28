@@ -118,7 +118,7 @@ class _LoaderScreenState extends State<LoaderScreen>
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Book of Scarab',
+                      'Book of Sun',
                       style: TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.w900,

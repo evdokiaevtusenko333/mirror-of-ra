@@ -1,12 +1,12 @@
-# Book of Scarab
+# Book of Sun
 
 Flutter puzzle game with a native business/web bootstrap for Android.
 
 ## Android identity
 
 - Application ID: `com.mirrrrros.booker.tree`
-- Display name: `Book of Scarab`
-- Version name/code: `4.0` / `4`
+- Display name: `Book of Sun`
+- Version name/code: `5.0` / `5`
 
 The game stays mounted for the entire process lifetime. The business layer
 paints a loader or WebView above it without disposing the game's state.

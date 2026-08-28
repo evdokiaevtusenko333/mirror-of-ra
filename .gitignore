@@ -74,3 +74,4 @@ assets-gen.log
 emu-boot.log
 artifacts/
 .env.secrets
+.secrets/

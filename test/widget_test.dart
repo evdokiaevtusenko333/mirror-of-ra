@@ -1,4 +1,4 @@
-// Smoke test for Book of Scarab — verifies that bootstrap starts with a loader.
+// Smoke test for Book of Sun — verifies that bootstrap starts with a loader.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +13,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byIcon(Icons.auto_stories_rounded), findsOneWidget);
-    expect(find.text('Book of Scarab'), findsNothing);
+    expect(find.text('Book of Sun'), findsNothing);
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }

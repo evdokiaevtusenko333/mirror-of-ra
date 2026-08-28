@@ -33,7 +33,7 @@ class BookOfScarabApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Book of Scarab',
+      title: 'Book of Sun',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       home: AppFlowScreen(

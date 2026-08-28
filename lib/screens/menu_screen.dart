@@ -125,7 +125,7 @@ class _MenuScreenState extends State<MenuScreen>
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Book of Scarab',
+                        'Book of Sun',
                         style: TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w900,

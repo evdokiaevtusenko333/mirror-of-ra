@@ -111,8 +111,8 @@ android {
         jvmTarget = JavaVersion.VERSION_11.toString()
     }
 
-    val defaultBuildNumber = 4
-    val defaultVersionName = "4.0"
+    val defaultBuildNumber = 5
+    val defaultVersionName = "5.0"
     val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull
         ?.toIntOrNull()
         ?: defaultBuildNumber
